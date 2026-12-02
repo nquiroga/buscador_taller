@@ -136,7 +136,7 @@ with st.sidebar:
 # =====================================================================
 st.header("🔍 Nueva Búsqueda")
 
-col1, col2 = st.columns([3, 1])
+col1, col2 = st.columns([2.5, 1.2])
 
 with col1:
     query = st.text_input(
@@ -200,15 +200,24 @@ with col5:
     )
 
 # Segunda fila: Fuentes y filtros específicos para CSH
-col6, col7, col8 = st.columns(3)
+col6, col7, col8 = st.columns([1.5, 1, 1])
 
 with col6:
-    selected_sources = st.multiselect(
-        "Fuentes a consultar",
-        options=["OpenAlex", "Semantic Scholar"],
-        default=["OpenAlex", "Semantic Scholar"],
-        help="OpenAlex soporta sintaxis booleana completa, idioma y tipo de obra; Semantic Scholar amplía cobertura.",
-    )
+    if hasattr(st, "pills"):
+        selected_sources = st.pills(
+            "Fuentes a consultar",
+            options=["OpenAlex", "Semantic Scholar"],
+            selection_mode="multi",
+            default=["OpenAlex", "Semantic Scholar"],
+            help="OpenAlex soporta sintaxis booleana completa, idioma y tipo de obra; Semantic Scholar amplía cobertura.",
+        )
+    else:
+        selected_sources = st.multiselect(
+            "Fuentes a consultar",
+            options=["OpenAlex", "Semantic Scholar"],
+            default=["OpenAlex", "Semantic Scholar"],
+            help="OpenAlex soporta sintaxis booleana completa, idioma y tipo de obra; Semantic Scholar amplía cobertura.",
+        )
 
 with col7:
     selected_languages = st.multiselect(
